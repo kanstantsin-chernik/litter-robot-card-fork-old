@@ -1,5 +1,4 @@
 {
-  "name": "Nova UI – Litter-Robot Card",
-  "filename": "ha-litter-robot-card.js",
-  "render_readme": true
+  "name": "Open Litter-Robot Card",
+  "filename": "litter-robot-card.js"
 }

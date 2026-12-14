@@ -1,4 +1,8 @@
-node_modules/
-dist/
-.vscode/
-*.log
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# private deploy settings (see deploy.example.json)
+deploy.json
+# test run artifacts (README screenshots live in docs/screenshots/)
+test/screenshots/
