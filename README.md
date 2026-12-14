@@ -6,13 +6,16 @@ status with a live LED ring, litter and drawer levels, Clean / Cancel / Reset, y
 history and the robot's settings, in four tabs.
 
 <p>
-  <img src="docs/screenshots/phone-light-main.png" width="240" alt="Main tab, phone, light">
+  <img src="docs/screenshots/phone-light-main.png" width="320" alt="Main tab on a phone, light theme">
+  <img src="docs/screenshots/phone-dark-main.png" width="320" alt="Main tab on a phone, dark theme">
+</p>
+<p>
   <img src="docs/screenshots/phone-dark-cats.png" width="240" alt="Cats tab, phone, dark">
   <img src="docs/screenshots/phone-light-history.png" width="240" alt="History tab, phone, light">
 </p>
 
 All screenshots come from the mock test harness with a made-up robot, made-up cats and synthetic
-history. The harness draws icons as dots; in Home Assistant they are the normal MDI icons.
+history; its icons are the same Material Design Icons Home Assistant draws.
 
 - Lovelace type: `custom:open-litter-robot-card`
 - One ES module (`litter-robot-card.js`), vanilla custom element, no build step, no external imports.
@@ -44,7 +47,7 @@ history. The harness draws icons as dots; in Home Assistant they are the normal 
    type **JavaScript module**. (YAML alternative: `frontend: extra_module_url: [/local/litter-robot-card.js]`
    in `configuration.yaml`, then restart.)
 4. Reload the browser. After updating the file later, add or bump a `?v=` suffix on the resource URL
-   (e.g. `/local/litter-robot-card.js?v=1.0.0`) so phones don't keep a cached copy.
+   (e.g. `/local/litter-robot-card.js?v=1.0.1`) so phones don't keep a cached copy.
 
 ### Add the card
 
@@ -93,7 +96,7 @@ Entities that are missing or disabled just hide their row.
 | `litter`, `waste` | `sensor.*_litter_level`, `sensor.*_waste_drawer` | Level bars |
 | `reset` | `button.*_reset` | Reset |
 | `hopper_status`, `hopper_connected` | `sensor.*_hopper_status`, `binary_sensor.*_hopper_connected` | Hopper line, hopper history |
-| `pet_weight` | `sensor.*_pet_weight` | Last weight, cat visits in the history |
+| `pet_weight` | `sensor.*_pet_weight` | Cat visits in the history |
 | `sleeping`, `sleep_mode`, `sleep_start`, `sleep_end` | `binary_sensor.*_sleeping`, `binary_sensor.*_sleep_mode`, `sensor.*_sleep_mode_{start,end}_time` | Header, sleep settings |
 | `cycle_delay`, `globe_light`, `globe_brightness`, `panel_brightness` | `select.*` (`cycle_delay`, `globe_light`, `globe_brightness`, `brightness_level`) | Settings |
 | `panel_lockout`, `night_light_mode`, `night_light` | `switch.*_panel_lockout`, `switch.*_night_light_mode` (LR3), `light.*_night_light` (LR5) | Settings |
@@ -125,8 +128,8 @@ English texts as a fallback.
   it back on and cycles.
 - **Reset** presses the integration's Reset button (`button.press`), after a confirmation: it clears
   errors and may start a cycle.
-- One-line extras when they apply: LitterHopper status (only with a hopper connected), the last weight
-  with the matching cat, and warnings such as dirty laser sensors.
+- One-line extras when they apply: LitterHopper status (only with a hopper connected) and warnings
+  such as dirty laser sensors.
 
 ### Cats
 
@@ -185,6 +188,9 @@ and `DRY_RUN=1 ./deploy.sh` only reports what it would do.
   device-based auto-discovery, a compact tabbed layout, history and settings. It ships no device
   photos; the robot is an original SVG drawing.
 - Status and hopper texts follow Home Assistant's core `litterrobot` integration.
+- The test harness draws the card's icons from [Material Design Icons](https://pictogrammers.com/library/mdi/)
+  path data (`@mdi/js`, Apache-2.0), vendored in `test/mdi-icons.js`; the card itself uses Home
+  Assistant's own `ha-icon`.
 - The tab layout follows [Open Dreame Vacuum Card](https://github.com/kanstantsin-chernik/dreame-vacuum-card).
 
 Litter-Robot, LitterHopper and Whisker are trademarks of their owner. This project is not affiliated

@@ -10,7 +10,7 @@
  * rewritten as a single vanilla file; see README for credits.
  */
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const TAG = 'open-litter-robot-card';
 const DOMAIN = 'litterrobot';
 
@@ -535,12 +535,6 @@ class OpenLitterRobotCard extends HTMLElement {
     ]) {
       const so = this._k(key);
       if (so?.state === 'on') lines.push(`<div class="line warn"><ha-icon icon="mdi:alert-outline"></ha-icon><span>${text}</span></div>`);
-    }
-    const lastW = this._k('pet_weight');
-    if (isOk(lastW)) {
-      const cat = this._matchCat(Number(lastW.state));
-      lines.push(`<button class="line" data-act="more" data-entity="${esc(lastW.entity_id)}"><ha-icon icon="mdi:scale"></ha-icon>
-        <span>Last weight</span><b>${esc(fmtNum(lastW.state))} ${esc(lastW.attributes?.unit_of_measurement || '')}${cat ? ` · ${esc(cat.name)}` : ''}</b></button>`);
     }
     return `
       ${bars ? `<div class="bars">${bars}</div>` : ''}
